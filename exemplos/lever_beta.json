@@ -1,0 +1,6 @@
+[
+  {"_aviso": "Dados INVENTADOS, no mesmo formato da resposta do Lever. Servem só para testar o robô sem internet.",
+   "id": "a1", "text": "Estágio em QA e Testes", "categories": {"location": "Remote", "commitment": "Internship", "team": "Tecnologia"}, "country": "BR", "workplaceType": "remote", "hostedUrl": "https://example.com/vaga/a1", "createdAt": 1766700000000},
+  {"id": "a2", "text": "Developer", "categories": {"location": "Salvador, Bahia", "commitment": "Internship"}, "country": "BR", "workplaceType": "onsite", "hostedUrl": "https://example.com/vaga/a2", "createdAt": 1766500000000},
+  {"id": "a3", "text": "Backend Developer Intern", "categories": {"location": "Remote", "commitment": "Internship"}, "country": "US", "workplaceType": "remote", "hostedUrl": "https://example.com/vaga/a3", "createdAt": 1766500000000}
+]

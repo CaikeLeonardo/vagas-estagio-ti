@@ -1,0 +1,53 @@
+# Despertador do robô: todo dia o GitHub liga um computador, roda o Python e publica o site.
+name: Atualizar vagas
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 9h no relógio do mundo (UTC) = 6h da manhã na Bahia
+  workflow_dispatch:       # botão "Run workflow" para rodar na hora, quando quiser
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rodar os testes
+        run: python -m unittest discover -s testes -v
+
+      - name: Buscar vagas e montar a página
+        run: python buscar_vagas.py
+
+      - name: Preparar o site para o GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar a pasta site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

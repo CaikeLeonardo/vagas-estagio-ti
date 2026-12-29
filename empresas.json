@@ -1,0 +1,33 @@
+{
+  "_explicacao": "Lista de empresas que o robô visita todo dia. O apelido aparece no endereço da página de vagas da empresa: job-boards.greenhouse.io/APELIDO ou jobs.lever.co/APELIDO. Use so_brasil: true para empresa que só contrata no Brasil.",
+
+  "greenhouse": [
+    {"nome": "iFood", "apelido": "ifoodcarreiras", "so_brasil": true},
+    {"nome": "BEES (Ambev)", "apelido": "bees"},
+    {"nome": "Nubank", "apelido": "nubank"}
+  ],
+
+  "lever": [],
+
+  "palavras_de_ti": [
+    "tecnologia", "ti", "tech", "software", "desenvolv", "developer", "programa",
+    "engenharia", "engineer", "engineering", "dados", "data", "analytics", "bi",
+    "sistemas", "suporte", "infra", "cloud", "devops", "seguranca", "security",
+    "cyber", "qa", "teste", "testes", "produto", "product", "ux", "ui", "machine learning", "ia", "ai"
+  ],
+
+  "mostrar_resto_do_brasil": true,
+
+  "outros_lugares": [
+    {
+      "nome": "CIEE",
+      "link": "https://web.ciee.org.br/login",
+      "aviso": "As vagas do CIEE só aparecem depois do login, então o robô não busca lá. Entre com seu CPF e procure em Vagas."
+    },
+    {
+      "nome": "Gupy",
+      "link": "https://www.gupy.io",
+      "aviso": "Os termos da Gupy não permitem juntar as vagas dela em outro site, então o robô não busca lá."
+    }
+  ]
+}

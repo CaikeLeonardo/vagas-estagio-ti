@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vagas de estágio em TI · Salvador e remoto</title>
+  <meta name="description" content="Vagas de estágio de TI direto das páginas de carreira das empresas, atualizadas todo dia por um robô em Python.">
+  <style>
+    :root { --fundo:#f6f7fb; --cartao:#fff; --texto:#1d2330; --suave:#5b6475; --cor:#2457d6; --verde:#137a4b; --borda:#e2e6ef; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fundo:#11151d; --cartao:#1a2029; --texto:#e8ecf3; --suave:#9aa4b5; --cor:#7aa2ff; --verde:#5fd39a; --borda:#2a3240; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); line-height:1.5; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+    header h1 { margin:0 0 4px; font-size: 1.7rem; }
+    header p { margin: 0; color: var(--suave); }
+    .resumo { margin: 20px 0 28px; padding: 12px 16px; background: var(--cartao); border:1px solid var(--borda); border-radius: 10px; }
+    h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .vaga { background: var(--cartao); border:1px solid var(--borda); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    .vaga.lugar-bahia { border-left: 4px solid var(--verde); }
+    .vaga h3 { margin: 6px 0 4px; font-size: 1.02rem; }
+    .vaga a { color: var(--cor); text-decoration: none; }
+    .vaga a:hover { text-decoration: underline; }
+    .selo { display:inline-block; font-size: .72rem; font-weight: 600; color: var(--verde); border:1px solid var(--verde); border-radius: 999px; padding: 1px 8px; }
+    .info, .data { margin: 0; font-size: .9rem; color: var(--suave); }
+    .tag { font-weight: 600; color: var(--texto); }
+    .vazio { color: var(--suave); padding: 12px 0; }
+    .outros li { margin-bottom: 8px; }
+    .outros a { color: var(--cor); font-weight: 600; }
+    .aviso { display:block; font-size:.85rem; color: var(--suave); }
+    .erros { font-size: .85rem; color: var(--suave); }
+    footer { margin-top: 40px; font-size: .85rem; color: var(--suave); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Vagas de estágio em TI</h1>
+    <p>Salvador, Bahia e remoto no Brasil. Direto das páginas de carreira das empresas.</p>
+  </header>
+
+  <div class="resumo">
+    <strong>{{TOTAL}}</strong> vagas abertas hoje · atualizado em {{ATUALIZADO}} (horário da Bahia)
+    {{ERROS}}
+  </div>
+
+  <h2>Vagas direto das empresas</h2>
+  <ul>
+{{VAGAS}}
+  </ul>
+
+  <h2>Também vale olhar</h2>
+  <ul class="outros">
+{{OUTROS}}
+  </ul>
+
+  <footer>
+    Feito com Python e GitHub Actions. Um robô visita as páginas de carreira (Greenhouse e Lever) todo dia e monta esta página sozinho.
+  </footer>
+</main>
+</body>
+</html>
