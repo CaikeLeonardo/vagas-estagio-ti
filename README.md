@@ -1,5 +1,12 @@
 # Vagas de estágio em TI · Salvador e remoto
 
+[![Testes e atualização](https://github.com/CaikeLeonardo/vagas-estagio-ti/actions/workflows/atualizar-vagas.yml/badge.svg)](https://github.com/CaikeLeonardo/vagas-estagio-ti/actions/workflows/atualizar-vagas.yml)
+[![Atualizado em](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcaikeleonardo.github.io%2Fvagas-estagio-ti%2Fsituacao.json&query=%24.atualizado&label=atualizado%20em&color=ff8a3d)](https://caikeleonardo.github.io/vagas-estagio-ti/)
+[![Vagas hoje](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcaikeleonardo.github.io%2Fvagas-estagio-ti%2Fsituacao.json&query=%24.vagas&label=vagas%20hoje&color=13895f)](https://caikeleonardo.github.io/vagas-estagio-ti/)
+![Python](https://img.shields.io/badge/python-3.12-0b1f33)
+
+**Site no ar:** https://caikeleonardo.github.io/vagas-estagio-ti/
+
 Um robô em Python que, todo dia sozinho, junta vagas de estágio de TI direto das páginas de carreira das empresas e monta um site com elas. Custo zero.
 
 ## Como funciona
@@ -18,7 +25,8 @@ flowchart LR
 1. **Buscar:** o script visita a página de vagas de cada empresa da lista `empresas.json`.
 2. **Filtrar:** fica só com vagas de estágio, de TI, em Salvador, na Bahia, remotas ou no resto do Brasil.
 3. **Montar:** gera a página com as vagas de Salvador primeiro, depois as remotas, depois o resto.
-4. **Publicar:** o GitHub Actions roda tudo isso todo dia e coloca o site no GitHub Pages.
+4. **Anotar:** guarda no `historico.json` quantas vagas achou no dia e desenha um gráfico em SVG, sem biblioteca.
+5. **Publicar:** o GitHub Actions roda tudo isso todo dia e coloca o site no GitHub Pages.
 
 Toda vaga do site tem a etiqueta **"Vaga direto da empresa"**, porque vem da página de carreira da própria empresa.
 
@@ -64,6 +72,7 @@ Se a empresa só contrata no Brasil, adicione `"so_brasil": true`. Assim uma vag
 | `empresas.json` | Lista de empresas e palavras de TI |
 | `modelo.html` | O "molde" da página |
 | `testes/test_filtros.py` | Testes dos filtros |
+| `testes/test_historico.py` | Testes do histórico e do gráfico |
 | `exemplos/` | Vagas inventadas para testar sem internet |
 | `.github/workflows/atualizar-vagas.yml` | O despertador diário |
 
@@ -78,6 +87,7 @@ Por isso eles aparecem só como links, na seção "Também vale olhar".
 ## O que aprendi fazendo
 
 - Consumir APIs públicas (JSON) com `urllib`, sem biblioteca externa
+- Guardar histórico em JSON e desenhar gráfico em SVG com Python puro
 - Expressões regulares (`re`) para achar palavras como "estágio" e "intern"
 - Testes automatizados com `unittest`
 - Automação com GitHub Actions (cron)

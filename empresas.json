@@ -40,54 +40,6 @@
       "apelido": "arcoeducacao"
     },
     {
-      "nome": "Zenvia",
-      "apelido": "zenvia"
-    },
-    {
-      "nome": "Linx",
-      "apelido": "linx"
-    },
-    {
-      "nome": "Rock Content",
-      "apelido": "rockcontent"
-    },
-    {
-      "nome": "Luizalabs",
-      "apelido": "luizalabs"
-    },
-    {
-      "nome": "ArcTouch",
-      "apelido": "arctouch"
-    },
-    {
-      "nome": "ioasys",
-      "apelido": "ioasys"
-    },
-    {
-      "nome": "Clicksign",
-      "apelido": "clicksign"
-    },
-    {
-      "nome": "Sambatech",
-      "apelido": "sambatech"
-    },
-    {
-      "nome": "Movidesk",
-      "apelido": "movidesk"
-    },
-    {
-      "nome": "Stripe",
-      "apelido": "stripe"
-    },
-    {
-      "nome": "Thoughtworks",
-      "apelido": "thoughtworks"
-    },
-    {
-      "nome": "Cloudflare",
-      "apelido": "cloudflare"
-    },
-    {
       "nome": "Twilio",
       "apelido": "twilio"
     },
@@ -100,64 +52,116 @@
       "apelido": "gitlab"
     },
     {
-      "nome": "Remote",
-      "apelido": "remotecom"
-    },
-    {
       "nome": "XP Inc.",
       "apelido": "xpinc"
-    },
-    {
-      "nome": "Tenchi Security",
-      "apelido": "tenchisecurity"
     },
     {
       "nome": "C6 Bank",
       "apelido": "c6bank"
     },
     {
-      "nome": "will bank",
-      "apelido": "willbank"
-    },
-    {
       "nome": "Agibank",
       "apelido": "agibank"
     },
     {
-      "nome": "OLX Brasil",
-      "apelido": "olxbrasil"
+      "nome": "Databricks",
+      "apelido": "databricks"
     },
     {
-      "nome": "Grupo ZAP",
-      "apelido": "grupozap"
+      "nome": "Brex",
+      "apelido": "brex"
     },
     {
-      "nome": "99",
-      "apelido": "99app"
+      "nome": "Pinterest",
+      "apelido": "pinterest"
     },
     {
-      "nome": "Petlove",
-      "apelido": "petlove"
+      "nome": "Elastic",
+      "apelido": "elastic"
     },
     {
-      "nome": "Zé Delivery",
-      "apelido": "zedelivery"
+      "nome": "Grafana Labs",
+      "apelido": "grafanalabs"
     },
     {
-      "nome": "Dasa",
-      "apelido": "dasa"
+      "nome": "Canonical",
+      "apelido": "canonical"
     },
     {
-      "nome": "Magalu",
-      "apelido": "magalu"
+      "nome": "Datadog",
+      "apelido": "datadog"
     },
     {
-      "nome": "Sympla",
-      "apelido": "sympla"
+      "nome": "Okta",
+      "apelido": "okta"
     },
     {
-      "nome": "Mercado Bitcoin",
-      "apelido": "mercadobitcoin2"
+      "nome": "MongoDB",
+      "apelido": "mongodb"
+    },
+    {
+      "nome": "Dropbox",
+      "apelido": "dropbox"
+    },
+    {
+      "nome": "Coinbase",
+      "apelido": "coinbase"
+    },
+    {
+      "nome": "Reddit",
+      "apelido": "reddit"
+    },
+    {
+      "nome": "Discord",
+      "apelido": "discord"
+    },
+    {
+      "nome": "Figma",
+      "apelido": "figma"
+    },
+    {
+      "nome": "Samsara",
+      "apelido": "samsara"
+    },
+    {
+      "nome": "Affirm",
+      "apelido": "affirm"
+    },
+    {
+      "nome": "Toast",
+      "apelido": "toast"
+    },
+    {
+      "nome": "Webflow",
+      "apelido": "webflow"
+    },
+    {
+      "nome": "Vercel",
+      "apelido": "vercel"
+    },
+    {
+      "nome": "Postman",
+      "apelido": "postman"
+    },
+    {
+      "nome": "BTG Pactual",
+      "apelido": "btgpactual"
+    },
+    {
+      "nome": "Ambev",
+      "apelido": "ambev"
+    },
+    {
+      "nome": "Kraken",
+      "apelido": "kraken"
+    },
+    {
+      "nome": "Instacart",
+      "apelido": "instacart"
+    },
+    {
+      "nome": "Lyft",
+      "apelido": "lyft"
     }
   ],
   "lever": [
@@ -166,64 +170,44 @@
       "apelido": "ciandt"
     },
     {
-      "nome": "Loft",
-      "apelido": "loft"
+      "nome": "Atlassian",
+      "apelido": "atlassian"
     },
     {
-      "nome": "Spotify",
-      "apelido": "spotify"
+      "nome": "Bitso",
+      "apelido": "bitso"
     },
     {
-      "nome": "Palantir",
-      "apelido": "palantir"
+      "nome": "Wizeline",
+      "apelido": "wizeline"
     },
     {
-      "nome": "dLocal",
-      "apelido": "dlocal"
+      "nome": "Encora",
+      "apelido": "encora"
+    },
+    {
+      "nome": "Yelp",
+      "apelido": "yelp"
+    },
+    {
+      "nome": "Kovi",
+      "apelido": "kovi"
+    },
+    {
+      "nome": "OutSystems",
+      "apelido": "outsystems"
+    },
+    {
+      "nome": "BairesDev",
+      "apelido": "bairesdev"
+    },
+    {
+      "nome": "Betterfly",
+      "apelido": "betterfly"
     },
     {
       "nome": "Nuvemshop",
-      "apelido": "nuvemshop"
-    },
-    {
-      "nome": "Olist",
-      "apelido": "olist"
-    },
-    {
-      "nome": "Pismo",
-      "apelido": "pismo"
-    },
-    {
-      "nome": "Dock",
-      "apelido": "dock"
-    },
-    {
-      "nome": "Rock Content",
-      "apelido": "rockcontent"
-    },
-    {
-      "nome": "Zup",
-      "apelido": "zup"
-    },
-    {
-      "nome": "Creditas",
-      "apelido": "creditas"
-    },
-    {
-      "nome": "Quero Educação",
-      "apelido": "quero"
-    },
-    {
-      "nome": "Wildlife",
-      "apelido": "wildlife"
-    },
-    {
-      "nome": "Hash",
-      "apelido": "hash"
-    },
-    {
-      "nome": "Coodesh",
-      "apelido": "coodesh"
+      "apelido": "nuvem"
     }
   ],
   "palavras_de_ti": [
