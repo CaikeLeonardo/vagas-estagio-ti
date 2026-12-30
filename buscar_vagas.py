@@ -218,15 +218,32 @@ def filtrar(vagas, config):
 ETIQUETA_LUGAR = {"bahia": "Salvador / BA", "remoto": "Remoto", "brasil": "Brasil"}
 
 
+def data_br(iso):
+    """'2026-12-18' -> '18/12/2026'."""
+    if len(iso or "") == 10:
+        return f"{iso[8:10]}/{iso[5:7]}/{iso[0:4]}"
+    return "data não informada"
+
+
 def cartao(v):
     e = html.escape
+    inicial = e((v["empresa"] or "?")[0].upper())
     return f"""
-      <li class="vaga lugar-{v['lugar']}">
-        <span class="selo">Vaga direto da empresa</span>
-        <h3><a href="{e(v['link'])}" target="_blank" rel="noopener">{e(v['titulo'])}</a></h3>
-        <p class="info">{e(v['empresa'])} · {e(v['local'] or ETIQUETA_LUGAR[v['lugar']])} · <span class="tag">{ETIQUETA_LUGAR[v['lugar']]}</span></p>
-        <p class="data">Publicada em {e(v['data'] or 'data não informada')}</p>
-      </li>"""
+        <li class="vaga" data-lugar="{v['lugar']}">
+          <div class="logo" aria-hidden="true">{inicial}</div>
+          <div class="corpo">
+            <div class="etiquetas">
+              <span class="selo">Vaga direto da empresa</span>
+              <span class="tag tag-{v['lugar']}">{ETIQUETA_LUGAR[v['lugar']]}</span>
+            </div>
+            <h3><a href="{e(v['link'])}" target="_blank" rel="noopener">{e(v['titulo'])}</a></h3>
+            <p class="info">{e(v['empresa'])} · {e(v['local'] or ETIQUETA_LUGAR[v['lugar']])}</p>
+          </div>
+          <div class="lado">
+            <span class="data">{e(data_br(v['data']))}</span>
+            <a class="botao" href="{e(v['link'])}" target="_blank" rel="noopener">Ver vaga</a>
+          </div>
+        </li>"""
 
 
 def montar_pagina(vagas, config, erros):
@@ -237,18 +254,24 @@ def montar_pagina(vagas, config, erros):
         lista = '<li class="vazio">Nenhuma vaga de estágio de TI aberta hoje nas empresas da lista. Amanhã o robô olha de novo.</li>'
 
     outros = "\n".join(
-        f'<li><a href="{html.escape(o["link"])}" target="_blank" rel="noopener">{html.escape(o["nome"])}</a>'
-        f' <span class="aviso">{html.escape(o.get("aviso", ""))}</span></li>'
+        f'<li class="outro"><a href="{html.escape(o["link"])}" target="_blank" rel="noopener">{html.escape(o["nome"])} <span aria-hidden="true">↗</span></a>'
+        f'<p>{html.escape(o.get("aviso", ""))}</p></li>'
         for o in config.get("outros_lugares", [])
     )
     aviso_erros = (
         f'<p class="erros">Hoje não deu para ler: {html.escape(", ".join(erros))}.</p>' if erros else ""
     )
+    conta = {lugar: sum(1 for v in vagas if v["lugar"] == lugar) for lugar in ORDEM}
+    empresas = len(config.get("greenhouse", [])) + len(config.get("lever", []))
 
     modelo = (PASTA / "modelo.html").read_text(encoding="utf-8")
     return (
         modelo.replace("{{ATUALIZADO}}", agora)
         .replace("{{TOTAL}}", str(len(vagas)))
+        .replace("{{BAHIA}}", str(conta["bahia"]))
+        .replace("{{REMOTO}}", str(conta["remoto"]))
+        .replace("{{BRASIL}}", str(conta["brasil"]))
+        .replace("{{EMPRESAS}}", str(empresas))
         .replace("{{VAGAS}}", lista)
         .replace("{{OUTROS}}", outros)
         .replace("{{ERROS}}", aviso_erros)

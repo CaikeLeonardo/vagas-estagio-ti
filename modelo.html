@@ -5,60 +5,217 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vagas de estágio em TI · Salvador e remoto</title>
   <meta name="description" content="Vagas de estágio de TI direto das páginas de carreira das empresas, atualizadas todo dia por um robô em Python.">
+  <meta property="og:title" content="Vagas de estágio em TI · Salvador e remoto">
+  <meta property="og:description" content="Um robô em Python junta vagas de estágio de TI direto das empresas, todo dia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --fundo:#f6f7fb; --cartao:#fff; --texto:#1d2330; --suave:#5b6475; --cor:#2457d6; --verde:#137a4b; --borda:#e2e6ef; }
+    :root {
+      --mar: #0b1f33;
+      --sol: #ff8a3d;
+      --sol-suave: #fff1e6;
+      --verde: #13895f;
+      --verde-suave: #e3f6ee;
+      --azul: #2563d9;
+      --azul-suave: #e8f0fe;
+      --fundo: #f5f3ef;
+      --cartao: #ffffff;
+      --texto: #14202e;
+      --suave: #5d6b7a;
+      --borda: #e6e1d8;
+      --raio: 14px;
+    }
     @media (prefers-color-scheme: dark) {
-      :root { --fundo:#11151d; --cartao:#1a2029; --texto:#e8ecf3; --suave:#9aa4b5; --cor:#7aa2ff; --verde:#5fd39a; --borda:#2a3240; }
+      :root {
+        --fundo: #0a1420; --cartao: #111e2c; --texto: #e9eef4; --suave: #93a3b5; --borda: #1f3043;
+        --sol-suave: #3a2414; --verde: #5fd3a0; --verde-suave: #0f2e24; --azul: #8bb4ff; --azul-suave: #142a4a;
+      }
     }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); line-height:1.5; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-    header h1 { margin:0 0 4px; font-size: 1.7rem; }
-    header p { margin: 0; color: var(--suave); }
-    .resumo { margin: 20px 0 28px; padding: 12px 16px; background: var(--cartao); border:1px solid var(--borda); border-radius: 10px; }
-    h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fundo); color: var(--texto); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+    .topo { background: var(--mar); color: #eaf2fb; position: relative; overflow: hidden; }
+    .topo::after { content: ""; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,61,.5), rgba(255,138,61,0) 70%); pointer-events: none; }
+    .barra { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: .9rem; position: relative; z-index: 1; }
+    .marca { font-family: "Space Grotesk", sans-serif; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .marca .ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 4px rgba(255,138,61,.25); }
+    .github { text-decoration: none; padding: 7px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; }
+    .github:hover { background: rgba(255,255,255,.1); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 28px 0 60px; position: relative; z-index: 1; }
+    .hero h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; margin: 0 0 14px; }
+    .hero h1 em { font-style: normal; color: var(--sol); }
+    .hero p { margin: 0; color: #b9cbe0; font-size: 1.05rem; max-width: 30em; }
+
+    .terminal { background: #061424; border: 1px solid #1d3a5c; border-radius: var(--raio); font-family: "JetBrains Mono", monospace; font-size: .8rem; color: #9fc2e8; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+    .terminal .tbar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #1d3a5c; }
+    .terminal .tbar i { width: 10px; height: 10px; border-radius: 50%; background: #2a4767; }
+    .terminal .tbar i:first-child { background: var(--sol); }
+    .terminal pre { margin: 0; padding: 14px 16px 16px; white-space: pre-wrap; line-height: 1.7; font: inherit; }
+    .terminal .ok { color: #5fe0a8; }
+    .terminal .cmd { color: #eaf2fb; }
+    .cursor { display: inline-block; width: 7px; height: 1em; background: var(--sol); vertical-align: -2px; animation: pisca 1s steps(1) infinite; }
+    @keyframes pisca { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+    .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: -34px; position: relative; z-index: 2; }
+    .numero { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 14px 16px; }
+    .numero b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.7rem; line-height: 1.1; }
+    .numero span { font-size: .82rem; color: var(--suave); }
+    .numero.destaque b { color: var(--sol); }
+
+    .cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 40px 0 14px; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; margin: 0; }
+    .sub { color: var(--suave); font-size: .9rem; margin: 4px 0 0; }
+    .filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filtro { font: inherit; font-size: .85rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--borda); background: var(--cartao); color: var(--texto); cursor: pointer; }
+    .filtro:hover { border-color: var(--suave); }
+    .filtro[aria-pressed="true"] { background: var(--mar); border-color: var(--mar); color: #fff; }
+    @media (prefers-color-scheme: dark) { .filtro[aria-pressed="true"] { background: var(--sol); border-color: var(--sol); color: #1a0d03; } }
+
     ul { list-style: none; padding: 0; margin: 0; }
-    .vaga { background: var(--cartao); border:1px solid var(--borda); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
-    .vaga.lugar-bahia { border-left: 4px solid var(--verde); }
-    .vaga h3 { margin: 6px 0 4px; font-size: 1.02rem; }
-    .vaga a { color: var(--cor); text-decoration: none; }
-    .vaga a:hover { text-decoration: underline; }
-    .selo { display:inline-block; font-size: .72rem; font-weight: 600; color: var(--verde); border:1px solid var(--verde); border-radius: 999px; padding: 1px 8px; }
-    .info, .data { margin: 0; font-size: .9rem; color: var(--suave); }
-    .tag { font-weight: 600; color: var(--texto); }
-    .vazio { color: var(--suave); padding: 12px 0; }
-    .outros li { margin-bottom: 8px; }
-    .outros a { color: var(--cor); font-weight: 600; }
-    .aviso { display:block; font-size:.85rem; color: var(--suave); }
-    .erros { font-size: .85rem; color: var(--suave); }
-    footer { margin-top: 40px; font-size: .85rem; color: var(--suave); }
+    .vaga { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px 18px; margin-bottom: 10px; transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .vaga:hover { transform: translateY(-2px); border-color: var(--sol); box-shadow: 0 8px 24px rgba(11,31,51,.08); }
+    .vaga[hidden] { display: none; }
+    .logo { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.2rem; background: var(--mar); color: var(--sol); }
+    .etiquetas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .selo, .tag { font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 2px 9px; }
+    .selo { background: var(--verde-suave); color: var(--verde); }
+    .tag-bahia { background: var(--sol-suave); color: #b8520d; }
+    .tag-remoto { background: var(--azul-suave); color: var(--azul); }
+    .tag-brasil { background: var(--fundo); color: var(--suave); border: 1px solid var(--borda); }
+    @media (prefers-color-scheme: dark) { .tag-bahia { color: var(--sol); } }
+    .vaga h3 { margin: 0 0 2px; font-size: 1.02rem; font-weight: 600; }
+    .vaga h3 a { text-decoration: none; }
+    .vaga h3 a:hover { text-decoration: underline; text-decoration-color: var(--sol); }
+    .info { margin: 0; font-size: .88rem; color: var(--suave); }
+    .lado { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .data { font-size: .78rem; color: var(--suave); white-space: nowrap; }
+    .botao { text-decoration: none; font-size: .85rem; font-weight: 600; padding: 7px 14px; border-radius: 10px; background: var(--sol); color: #1a0d03; white-space: nowrap; }
+    .botao:hover { filter: brightness(1.08); }
+    .vazio, .nada { color: var(--suave); padding: 20px; text-align: center; background: var(--cartao); border: 1px dashed var(--borda); border-radius: var(--raio); margin: 0; }
+
+    .outros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .outro { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px 18px; }
+    .outro a { font-weight: 600; text-decoration: none; color: var(--azul); }
+    .outro p { margin: 6px 0 0; font-size: .85rem; color: var(--suave); }
+    .erros { font-size: .82rem; color: var(--suave); margin: 10px 0 0; }
+
+    .passos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: passo; }
+    .passo { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px; counter-increment: passo; }
+    .passo::before { content: counter(passo, decimal-leading-zero); font-family: "JetBrains Mono", monospace; font-size: .78rem; color: var(--sol); }
+    .passo b { display: block; margin: 4px 0 2px; font-family: "Space Grotesk", sans-serif; }
+    .passo span { font-size: .85rem; color: var(--suave); }
+
+    footer { margin: 56px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--borda); font-size: .85rem; color: var(--suave); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--texto); font-weight: 500; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-bottom: 56px; }
+      .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .outros { grid-template-columns: 1fr; }
+      .vaga { grid-template-columns: 40px 1fr; }
+      .logo { width: 40px; height: 40px; font-size: 1rem; }
+      .lado { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Vagas de estágio em TI</h1>
-    <p>Salvador, Bahia e remoto no Brasil. Direto das páginas de carreira das empresas.</p>
+  <header class="topo">
+    <div class="wrap">
+      <nav class="barra">
+        <span class="marca"><span class="ponto" aria-hidden="true"></span>estagio.ti</span>
+        <a class="github" href="https://github.com/CaikeLeonardo/vagas-estagio-ti" target="_blank" rel="noopener">Ver código no GitHub</a>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>Estágio em TI, direto da <em>fonte</em>.</h1>
+          <p>Um robô em Python visita as páginas de carreira das empresas todo dia e junta aqui as vagas de estágio de TI. Salvador primeiro, depois remoto e o resto do Brasil.</p>
+        </div>
+        <div class="terminal" role="img" aria-label="Última busca do robô: {{TOTAL}} vagas encontradas em {{EMPRESAS}} empresas">
+          <div class="tbar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre aria-hidden="true"><span class="cmd">$ python buscar_vagas.py</span>
+→ visitando {{EMPRESAS}} empresas
+→ filtrando estágio + TI + Brasil
+<span class="ok">✓ {{TOTAL}} vagas encontradas</span>
+<span class="ok">✓ {{ATUALIZADO}}</span>
+<span class="cursor"></span></pre>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <div class="resumo">
-    <strong>{{TOTAL}}</strong> vagas abertas hoje · atualizado em {{ATUALIZADO}} (horário da Bahia)
-    {{ERROS}}
-  </div>
+  <main class="wrap">
+    <section class="numeros" aria-label="Resumo das vagas de hoje">
+      <div class="numero destaque"><b>{{TOTAL}}</b><span>vagas abertas hoje</span></div>
+      <div class="numero"><b>{{BAHIA}}</b><span>em Salvador / BA</span></div>
+      <div class="numero"><b>{{REMOTO}}</b><span>remotas</span></div>
+      <div class="numero"><b>{{BRASIL}}</b><span>no resto do Brasil</span></div>
+    </section>
 
-  <h2>Vagas direto das empresas</h2>
-  <ul>
+    <section>
+      <div class="cabeca">
+        <div>
+          <h2>Vagas direto das empresas</h2>
+          <p class="sub">Atualizado em {{ATUALIZADO}} (horário da Bahia)</p>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar por lugar">
+          <button class="filtro" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button class="filtro" type="button" data-filtro="bahia" aria-pressed="false">Salvador</button>
+          <button class="filtro" type="button" data-filtro="remoto" aria-pressed="false">Remoto</button>
+          <button class="filtro" type="button" data-filtro="brasil" aria-pressed="false">Brasil</button>
+        </div>
+      </div>
+      <ul id="lista">
 {{VAGAS}}
-  </ul>
+      </ul>
+      <p class="nada" id="nada" hidden aria-live="polite">Nenhuma vaga nesse filtro hoje. Amanhã o robô olha de novo.</p>
+      {{ERROS}}
+    </section>
 
-  <h2>Também vale olhar</h2>
-  <ul class="outros">
+    <section>
+      <div class="cabeca"><div><h2>Também vale olhar</h2><p class="sub">Lugares que o robô não lê, mas que valem a visita.</p></div></div>
+      <ul class="outros">
 {{OUTROS}}
-  </ul>
+      </ul>
+    </section>
 
-  <footer>
-    Feito com Python e GitHub Actions. Um robô visita as páginas de carreira (Greenhouse e Lever) todo dia e monta esta página sozinho.
-  </footer>
-</main>
+    <section>
+      <div class="cabeca"><div><h2>Como funciona</h2><p class="sub">Tudo de graça e automático.</p></div></div>
+      <div class="passos">
+        <div class="passo"><b>Despertador</b><span>O GitHub Actions liga o robô às 6h.</span></div>
+        <div class="passo"><b>Busca</b><span>Lê as APIs públicas do Greenhouse e do Lever.</span></div>
+        <div class="passo"><b>Filtro</b><span>Fica só com estágio de TI no Brasil.</span></div>
+        <div class="passo"><b>Publica</b><span>Monta esta página no GitHub Pages.</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Projeto de Caike Leonardo · feito com Python, GitHub Actions e GitHub Pages</span>
+      <a href="https://github.com/CaikeLeonardo/vagas-estagio-ti" target="_blank" rel="noopener">Código no GitHub ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    const botoes = document.querySelectorAll(".filtro");
+    const vagas = document.querySelectorAll(".vaga");
+    const nada = document.getElementById("nada");
+    botoes.forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        const escolha = botao.dataset.filtro;
+        botoes.forEach(function (b) { b.setAttribute("aria-pressed", b === botao ? "true" : "false"); });
+        let visiveis = 0;
+        vagas.forEach(function (v) {
+          const mostra = escolha === "todas" || v.dataset.lugar === escolha;
+          v.hidden = !mostra;
+          if (mostra) visiveis++;
+        });
+        nada.hidden = visiveis > 0 || vagas.length === 0;
+      });
+    });
+  </script>
 </body>
 </html>
