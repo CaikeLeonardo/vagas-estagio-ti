@@ -1,23 +1,249 @@
 {
   "_explicacao": "Lista de empresas que o robô visita todo dia. O apelido aparece no endereço da página de vagas da empresa: job-boards.greenhouse.io/APELIDO ou jobs.lever.co/APELIDO. Use so_brasil: true para empresa que só contrata no Brasil.",
-
   "greenhouse": [
-    {"nome": "iFood", "apelido": "ifoodcarreiras", "so_brasil": true},
-    {"nome": "BEES (Ambev)", "apelido": "bees"},
-    {"nome": "Nubank", "apelido": "nubank"}
+    {
+      "nome": "iFood",
+      "apelido": "ifoodcarreiras",
+      "so_brasil": true
+    },
+    {
+      "nome": "BEES (Ambev)",
+      "apelido": "bees"
+    },
+    {
+      "nome": "Nubank",
+      "apelido": "nubank"
+    },
+    {
+      "nome": "Wildlife Studios",
+      "apelido": "wildlifestudios"
+    },
+    {
+      "nome": "VTEX",
+      "apelido": "vtex"
+    },
+    {
+      "nome": "EBANX",
+      "apelido": "ebanx"
+    },
+    {
+      "nome": "Dock",
+      "apelido": "dock"
+    },
+    {
+      "nome": "Pismo",
+      "apelido": "pismo"
+    },
+    {
+      "nome": "CloudWalk",
+      "apelido": "cloudwalk"
+    },
+    {
+      "nome": "Loft",
+      "apelido": "loft"
+    },
+    {
+      "nome": "Creditas",
+      "apelido": "creditas"
+    },
+    {
+      "nome": "QuintoAndar",
+      "apelido": "quintoandar"
+    },
+    {
+      "nome": "Wellhub",
+      "apelido": "gympass"
+    },
+    {
+      "nome": "Olist",
+      "apelido": "olist"
+    },
+    {
+      "nome": "Unico",
+      "apelido": "unico"
+    },
+    {
+      "nome": "Cora",
+      "apelido": "cora"
+    },
+    {
+      "nome": "Loggi",
+      "apelido": "loggi"
+    },
+    {
+      "nome": "Tractian",
+      "apelido": "tractian"
+    },
+    {
+      "nome": "Neon",
+      "apelido": "neon"
+    },
+    {
+      "nome": "Hotmart",
+      "apelido": "hotmart"
+    },
+    {
+      "nome": "Zup",
+      "apelido": "zup"
+    },
+    {
+      "nome": "PicPay",
+      "apelido": "picpay"
+    },
+    {
+      "nome": "Stone",
+      "apelido": "stone"
+    },
+    {
+      "nome": "Inter",
+      "apelido": "bancointer"
+    },
+    {
+      "nome": "Vivo",
+      "apelido": "vivo"
+    },
+    {
+      "nome": "Kavak",
+      "apelido": "kavak"
+    },
+    {
+      "nome": "Rappi",
+      "apelido": "rappi"
+    },
+    {
+      "nome": "Mercado Bitcoin",
+      "apelido": "mercadobitcoin"
+    },
+    {
+      "nome": "Nuvemshop",
+      "apelido": "nuvemshop"
+    },
+    {
+      "nome": "Hurb",
+      "apelido": "hurb"
+    },
+    {
+      "nome": "Gupy (empresa)",
+      "apelido": "gupy"
+    },
+    {
+      "nome": "Arco Educação",
+      "apelido": "arcoeducacao"
+    },
+    {
+      "nome": "Afya",
+      "apelido": "afya"
+    },
+    {
+      "nome": "Contabilizei",
+      "apelido": "contabilizei"
+    },
+    {
+      "nome": "Conta Simples",
+      "apelido": "contasimples"
+    },
+    {
+      "nome": "Omie",
+      "apelido": "omie"
+    }
   ],
-
-  "lever": [],
-
+  "lever": [
+    {
+      "nome": "CI&T",
+      "apelido": "ciandt"
+    },
+    {
+      "nome": "Nuvemshop",
+      "apelido": "tiendanube"
+    },
+    {
+      "nome": "Kovi",
+      "apelido": "kovi"
+    },
+    {
+      "nome": "Buser",
+      "apelido": "buser"
+    },
+    {
+      "nome": "Blip",
+      "apelido": "take"
+    },
+    {
+      "nome": "Facily",
+      "apelido": "facily"
+    },
+    {
+      "nome": "Jusbrasil",
+      "apelido": "jusbrasil"
+    },
+    {
+      "nome": "Zenvia",
+      "apelido": "zenvia"
+    },
+    {
+      "nome": "Pipefy",
+      "apelido": "pipefy"
+    },
+    {
+      "nome": "RD Station",
+      "apelido": "rdstation"
+    },
+    {
+      "nome": "TOTVS",
+      "apelido": "totvs"
+    },
+    {
+      "nome": "Méliuz",
+      "apelido": "meliuz"
+    },
+    {
+      "nome": "Sami",
+      "apelido": "sami"
+    },
+    {
+      "nome": "Alice",
+      "apelido": "alice"
+    },
+    {
+      "nome": "Vindi",
+      "apelido": "vindi"
+    }
+  ],
   "palavras_de_ti": [
-    "tecnologia", "ti", "tech", "software", "desenvolv", "developer", "programa",
-    "engenharia", "engineer", "engineering", "dados", "data", "analytics", "bi",
-    "sistemas", "suporte", "infra", "cloud", "devops", "seguranca", "security",
-    "cyber", "qa", "teste", "testes", "produto", "product", "ux", "ui", "machine learning", "ia", "ai"
+    "tecnologia",
+    "ti",
+    "tech",
+    "software",
+    "desenvolv",
+    "developer",
+    "programa",
+    "engenharia",
+    "engineer",
+    "engineering",
+    "dados",
+    "data",
+    "analytics",
+    "bi",
+    "sistemas",
+    "suporte",
+    "infra",
+    "cloud",
+    "devops",
+    "seguranca",
+    "security",
+    "cyber",
+    "qa",
+    "teste",
+    "testes",
+    "produto",
+    "product",
+    "ux",
+    "ui",
+    "machine learning",
+    "ia",
+    "ai"
   ],
-
   "mostrar_resto_do_brasil": true,
-
   "outros_lugares": [
     {
       "nome": "CIEE",

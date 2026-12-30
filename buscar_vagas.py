@@ -176,7 +176,8 @@ def buscar_tudo(config, pasta_offline=None):
                 # Empresa que só contrata no Brasil: 'Remote' sozinho já quer dizer remoto aqui.
                 for v in vagas:
                     v["pais"] = v["pais"] or "BR"
-            print(f"  {empresa['nome']:<20} {len(vagas):>4} vagas no total")
+            no_brasil = sum(1 for v in vagas if onde_fica(v["local"], v["pais"], v["modelo"]))
+            print(f"  {empresa['nome']:<20} {len(vagas):>4} vagas no total, {no_brasil:>3} no Brasil")
             todas.extend(vagas)
         except Exception as erro:  # internet caiu, empresa mudou de apelido, etc.
             print(f"  {empresa['nome']:<20} ERRO: {erro}")
