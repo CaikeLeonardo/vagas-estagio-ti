@@ -1,5 +1,6 @@
 {
   "_explicacao": "Lista de empresas que o robô visita todo dia. O apelido aparece no endereço da página de vagas da empresa: job-boards.greenhouse.io/APELIDO ou jobs.lever.co/APELIDO. Use so_brasil: true para empresa que só contrata no Brasil.",
+  "url_do_site": "https://caikeleonardo.github.io/vagas-estagio-ti",
   "greenhouse": [
     {
       "nome": "iFood",
@@ -9,10 +10,6 @@
     {
       "nome": "BEES (Ambev)",
       "apelido": "bees"
-    },
-    {
-      "nome": "Nubank",
-      "apelido": "nubank"
     },
     {
       "nome": "Wildlife Studios",
@@ -27,26 +24,6 @@
       "apelido": "ebanx"
     },
     {
-      "nome": "Dock",
-      "apelido": "dock"
-    },
-    {
-      "nome": "Pismo",
-      "apelido": "pismo"
-    },
-    {
-      "nome": "CloudWalk",
-      "apelido": "cloudwalk"
-    },
-    {
-      "nome": "Loft",
-      "apelido": "loft"
-    },
-    {
-      "nome": "Creditas",
-      "apelido": "creditas"
-    },
-    {
       "nome": "QuintoAndar",
       "apelido": "quintoandar"
     },
@@ -55,96 +32,132 @@
       "apelido": "gympass"
     },
     {
-      "nome": "Olist",
-      "apelido": "olist"
-    },
-    {
-      "nome": "Unico",
-      "apelido": "unico"
-    },
-    {
-      "nome": "Cora",
-      "apelido": "cora"
-    },
-    {
-      "nome": "Loggi",
-      "apelido": "loggi"
-    },
-    {
-      "nome": "Tractian",
-      "apelido": "tractian"
-    },
-    {
-      "nome": "Neon",
-      "apelido": "neon"
-    },
-    {
-      "nome": "Hotmart",
-      "apelido": "hotmart"
-    },
-    {
-      "nome": "Zup",
-      "apelido": "zup"
-    },
-    {
-      "nome": "PicPay",
-      "apelido": "picpay"
-    },
-    {
       "nome": "Stone",
       "apelido": "stone"
-    },
-    {
-      "nome": "Inter",
-      "apelido": "bancointer"
-    },
-    {
-      "nome": "Vivo",
-      "apelido": "vivo"
-    },
-    {
-      "nome": "Kavak",
-      "apelido": "kavak"
-    },
-    {
-      "nome": "Rappi",
-      "apelido": "rappi"
-    },
-    {
-      "nome": "Mercado Bitcoin",
-      "apelido": "mercadobitcoin"
-    },
-    {
-      "nome": "Nuvemshop",
-      "apelido": "nuvemshop"
-    },
-    {
-      "nome": "Hurb",
-      "apelido": "hurb"
-    },
-    {
-      "nome": "Gupy (empresa)",
-      "apelido": "gupy"
     },
     {
       "nome": "Arco Educação",
       "apelido": "arcoeducacao"
     },
     {
-      "nome": "Afya",
-      "apelido": "afya"
+      "nome": "Zenvia",
+      "apelido": "zenvia"
     },
     {
-      "nome": "Contabilizei",
-      "apelido": "contabilizei"
+      "nome": "Linx",
+      "apelido": "linx"
     },
     {
-      "nome": "Conta Simples",
-      "apelido": "contasimples"
+      "nome": "Rock Content",
+      "apelido": "rockcontent"
     },
     {
-      "nome": "Omie",
-      "apelido": "omie"
+      "nome": "Luizalabs",
+      "apelido": "luizalabs"
+    },
+    {
+      "nome": "ArcTouch",
+      "apelido": "arctouch"
+    },
+    {
+      "nome": "ioasys",
+      "apelido": "ioasys"
+    },
+    {
+      "nome": "Clicksign",
+      "apelido": "clicksign"
+    },
+    {
+      "nome": "Sambatech",
+      "apelido": "sambatech"
+    },
+    {
+      "nome": "Movidesk",
+      "apelido": "movidesk"
+    },
+    {
+      "nome": "Stripe",
+      "apelido": "stripe"
+    },
+    {
+      "nome": "Thoughtworks",
+      "apelido": "thoughtworks"
+    },
+    {
+      "nome": "Cloudflare",
+      "apelido": "cloudflare"
+    },
+    {
+      "nome": "Twilio",
+      "apelido": "twilio"
+    },
+    {
+      "nome": "Airbnb",
+      "apelido": "airbnb"
+    },
+    {
+      "nome": "GitLab",
+      "apelido": "gitlab"
+    },
+    {
+      "nome": "Remote",
+      "apelido": "remotecom"
+    },
+    {
+      "nome": "XP Inc.",
+      "apelido": "xpinc"
+    },
+    {
+      "nome": "Tenchi Security",
+      "apelido": "tenchisecurity"
+    },
+    {
+      "nome": "C6 Bank",
+      "apelido": "c6bank"
+    },
+    {
+      "nome": "will bank",
+      "apelido": "willbank"
+    },
+    {
+      "nome": "Agibank",
+      "apelido": "agibank"
+    },
+    {
+      "nome": "OLX Brasil",
+      "apelido": "olxbrasil"
+    },
+    {
+      "nome": "Grupo ZAP",
+      "apelido": "grupozap"
+    },
+    {
+      "nome": "99",
+      "apelido": "99app"
+    },
+    {
+      "nome": "Petlove",
+      "apelido": "petlove"
+    },
+    {
+      "nome": "Zé Delivery",
+      "apelido": "zedelivery"
+    },
+    {
+      "nome": "Dasa",
+      "apelido": "dasa"
+    },
+    {
+      "nome": "Magalu",
+      "apelido": "magalu"
+    },
+    {
+      "nome": "Sympla",
+      "apelido": "sympla"
+    },
+    {
+      "nome": "Mercado Bitcoin",
+      "apelido": "mercadobitcoin2"
     }
   ],
   "lever": [
@@ -153,60 +166,64 @@
       "apelido": "ciandt"
     },
     {
+      "nome": "Loft",
+      "apelido": "loft"
+    },
+    {
+      "nome": "Spotify",
+      "apelido": "spotify"
+    },
+    {
+      "nome": "Palantir",
+      "apelido": "palantir"
+    },
+    {
+      "nome": "dLocal",
+      "apelido": "dlocal"
+    },
+    {
       "nome": "Nuvemshop",
-      "apelido": "tiendanube"
+      "apelido": "nuvemshop"
     },
     {
-      "nome": "Kovi",
-      "apelido": "kovi"
+      "nome": "Olist",
+      "apelido": "olist"
     },
     {
-      "nome": "Buser",
-      "apelido": "buser"
+      "nome": "Pismo",
+      "apelido": "pismo"
     },
     {
-      "nome": "Blip",
-      "apelido": "take"
+      "nome": "Dock",
+      "apelido": "dock"
     },
     {
-      "nome": "Facily",
-      "apelido": "facily"
+      "nome": "Rock Content",
+      "apelido": "rockcontent"
     },
     {
-      "nome": "Jusbrasil",
-      "apelido": "jusbrasil"
+      "nome": "Zup",
+      "apelido": "zup"
     },
     {
-      "nome": "Zenvia",
-      "apelido": "zenvia"
+      "nome": "Creditas",
+      "apelido": "creditas"
     },
     {
-      "nome": "Pipefy",
-      "apelido": "pipefy"
+      "nome": "Quero Educação",
+      "apelido": "quero"
     },
     {
-      "nome": "RD Station",
-      "apelido": "rdstation"
+      "nome": "Wildlife",
+      "apelido": "wildlife"
     },
     {
-      "nome": "TOTVS",
-      "apelido": "totvs"
+      "nome": "Hash",
+      "apelido": "hash"
     },
     {
-      "nome": "Méliuz",
-      "apelido": "meliuz"
-    },
-    {
-      "nome": "Sami",
-      "apelido": "sami"
-    },
-    {
-      "nome": "Alice",
-      "apelido": "alice"
-    },
-    {
-      "nome": "Vindi",
-      "apelido": "vindi"
+      "nome": "Coodesh",
+      "apelido": "coodesh"
     }
   ],
   "palavras_de_ti": [

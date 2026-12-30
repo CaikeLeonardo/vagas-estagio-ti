@@ -103,6 +103,22 @@
     .outro p { margin: 6px 0 0; font-size: .85rem; color: var(--suave); }
     .erros { font-size: .82rem; color: var(--suave); margin: 10px 0 0; }
 
+    .grafico { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 8px 4px; }
+    .grafico svg { width: 100%; height: auto; display: block; }
+    .barra-g { fill: var(--sol); }
+    .barra-g:hover { fill: #ffa766; }
+    .base-g { stroke: var(--borda); }
+    .rotulo-g { font-size: 11px; fill: var(--suave); font-family: "JetBrains Mono", monospace; }
+    .valor-g { font-size: 12px; fill: var(--texto); font-weight: 600; font-family: "Space Grotesk", sans-serif; }
+    .fluxo { list-style: none; padding: 0; margin: 0; display: flex; align-items: stretch; gap: 0; }
+    .no { flex: 1; background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .no .icone { font-size: 1.4rem; }
+    .no b { font-family: "Space Grotesk", sans-serif; }
+    .no span:last-child { font-size: .85rem; color: var(--suave); }
+    .destaque-no { border-color: var(--sol); box-shadow: inset 0 0 0 1px var(--sol); }
+    .seta { flex: 0 0 28px; position: relative; }
+    .seta::before { content: ""; position: absolute; left: 4px; right: 8px; top: 50%; border-top: 2px solid var(--sol); }
+    .seta::after { content: ""; position: absolute; right: 4px; top: calc(50% - 5px); border: 6px solid transparent; border-left: 8px solid var(--sol); border-right: 0; }
     .passos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: passo; }
     .passo { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px; counter-increment: passo; }
     .passo::before { content: counter(passo, decimal-leading-zero); font-family: "JetBrains Mono", monospace; font-size: .78rem; color: var(--sol); }
@@ -115,7 +131,10 @@
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; padding-bottom: 56px; }
       .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fluxo { flex-direction: column; }
+      .seta { flex-basis: 24px; }
+      .seta::before { left: 50%; right: auto; top: 2px; bottom: 8px; border-top: 0; border-left: 2px solid var(--sol); }
+      .seta::after { left: calc(50% - 5px); right: auto; top: auto; bottom: 2px; border: 6px solid transparent; border-top: 8px solid var(--sol); border-bottom: 0; }
       .outros { grid-template-columns: 1fr; }
       .vaga { grid-template-columns: 40px 1fr; }
       .logo { width: 40px; height: 40px; font-size: 1rem; }
@@ -184,13 +203,23 @@
     </section>
 
     <section>
-      <div class="cabeca"><div><h2>Como funciona</h2><p class="sub">Tudo de graça e automático.</p></div></div>
-      <div class="passos">
-        <div class="passo"><b>Despertador</b><span>O GitHub Actions liga o robô às 6h.</span></div>
-        <div class="passo"><b>Busca</b><span>Lê as APIs públicas do Greenhouse e do Lever.</span></div>
-        <div class="passo"><b>Filtro</b><span>Fica só com estágio de TI no Brasil.</span></div>
-        <div class="passo"><b>Publica</b><span>Monta esta página no GitHub Pages.</span></div>
+      <div class="cabeca"><div><h2>Vagas por dia</h2><p class="sub">O robô anota quantas vagas achou em cada dia. Últimos {{DIAS}} dias.</p></div></div>
+      <div class="grafico">
+{{GRAFICO}}
       </div>
+    </section>
+
+    <section>
+      <div class="cabeca"><div><h2>Como funciona</h2><p class="sub">Tudo de graça e automático, todo dia às 6h.</p></div></div>
+      <ol class="fluxo">
+        <li class="no"><span class="icone" aria-hidden="true">⏰</span><b>GitHub Actions</b><span>O despertador liga o robô</span></li>
+        <li class="seta" aria-hidden="true"></li>
+        <li class="no"><span class="icone" aria-hidden="true">🐍</span><b>Python</b><span>Busca no Greenhouse e no Lever e filtra</span></li>
+        <li class="seta" aria-hidden="true"></li>
+        <li class="no"><span class="icone" aria-hidden="true">🌐</span><b>GitHub Pages</b><span>Publica esta página</span></li>
+        <li class="seta" aria-hidden="true"></li>
+        <li class="no destaque-no"><span class="icone" aria-hidden="true">🎯</span><b>Você</b><span>Vê a vaga e se candidata</span></li>
+      </ol>
     </section>
 
     <footer>

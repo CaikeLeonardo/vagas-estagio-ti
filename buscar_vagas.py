@@ -247,7 +247,7 @@ def cartao(v):
         </li>"""
 
 
-def montar_pagina(vagas, config, erros):
+def montar_pagina(vagas, config, erros, historico=None):
     agora = datetime.now(FUSO_BAHIA).strftime("%d/%m/%Y às %H:%M")
     if vagas:
         lista = "\n".join(cartao(v) for v in vagas)
@@ -276,6 +276,70 @@ def montar_pagina(vagas, config, erros):
         .replace("{{VAGAS}}", lista)
         .replace("{{OUTROS}}", outros)
         .replace("{{ERROS}}", aviso_erros)
+        .replace("{{GRAFICO}}", grafico_svg(historico or []))
+        .replace("{{DIAS}}", str(len((historico or [])[-30:])))
+    )
+
+
+# ---------------------------------------------------------------------------
+# 4. HISTÓRICO E GRÁFICO
+# ---------------------------------------------------------------------------
+# Pensa num caderninho: todo dia o robô anota "hoje achei X vagas".
+# O caderno fica guardado no próprio site (historico.json). Amanhã o robô
+# lê o caderno de ontem, escreve uma linha nova e publica de novo.
+
+def ler_historico_do_site(url_site):
+    """Baixa o caderninho que está no site. Se ainda não existe, começa vazio."""
+    if not url_site:
+        return []
+    try:
+        dados = baixar_json(url_site.rstrip("/") + "/historico.json")
+        return dados if isinstance(dados, list) else []
+    except Exception as erro:
+        print(f"   Sem histórico anterior ({erro}). Começando um novo.")
+        return []
+
+
+def anotar_dia(historico, dia, vagas, dias_guardados=90):
+    """Escreve (ou corrige) a linha de hoje e guarda só os últimos dias."""
+    linha = {
+        "dia": dia,
+        "total": len(vagas),
+        "bahia": sum(1 for v in vagas if v["lugar"] == "bahia"),
+        "remoto": sum(1 for v in vagas if v["lugar"] == "remoto"),
+        "brasil": sum(1 for v in vagas if v["lugar"] == "brasil"),
+    }
+    sem_hoje = [h for h in historico if h.get("dia") != dia]
+    novo = sorted(sem_hoje + [linha], key=lambda h: h["dia"])
+    return novo[-dias_guardados:]
+
+
+def grafico_svg(historico, dias=30):
+    """Desenha um gráfico de barras em SVG, sem nenhuma biblioteca."""
+    pontos = historico[-dias:]
+    if not pontos:
+        return ""
+    largura, altura, margem = 640, 160, 24
+    maior = max(1, max(h["total"] for h in pontos))
+    passo = (largura - 2 * margem) / len(pontos)
+    barra = max(4, passo * 0.6)
+    partes = []
+    for i, h in enumerate(pontos):
+        alto = (altura - 2 * margem) * h["total"] / maior
+        x = margem + i * passo + (passo - barra) / 2
+        y = altura - margem - alto
+        dia = f"{h['dia'][8:10]}/{h['dia'][5:7]}"
+        partes.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{barra:.1f}" height="{max(alto, 2):.1f}" rx="3" class="barra-g">'
+            f"<title>{dia}: {h['total']} vagas</title></rect>"
+        )
+        if len(pontos) <= 10 or i in (0, len(pontos) - 1):
+            partes.append(f'<text x="{x + barra / 2:.1f}" y="{altura - 6}" text-anchor="middle" class="rotulo-g">{dia}</text>')
+            partes.append(f'<text x="{x + barra / 2:.1f}" y="{y - 6:.1f}" text-anchor="middle" class="valor-g">{h["total"]}</text>')
+    linha_base = f'<line x1="{margem}" x2="{largura - margem}" y1="{altura - margem}" y2="{altura - margem}" class="base-g"/>'
+    return (
+        f'<svg viewBox="0 0 {largura} {altura}" role="img" aria-label="Vagas encontradas por dia nos últimos {len(pontos)} dias">'
+        + linha_base + "".join(partes) + "</svg>"
     )
 
 
@@ -300,8 +364,16 @@ def main():
     print("3. Montando a página...")
     saida = PASTA / "site"
     saida.mkdir(exist_ok=True)
-    (saida / "index.html").write_text(montar_pagina(vagas, config, erros), encoding="utf-8")
+    hoje = datetime.now(FUSO_BAHIA).strftime("%Y-%m-%d")
+    anterior = [] if args.offline else ler_historico_do_site(config.get("url_do_site"))
+    historico = anotar_dia(anterior, hoje, vagas)
+
+    (saida / "index.html").write_text(montar_pagina(vagas, config, erros, historico), encoding="utf-8")
     (saida / "vagas.json").write_text(json.dumps(vagas, ensure_ascii=False, indent=2), encoding="utf-8")
+    (saida / "historico.json").write_text(json.dumps(historico, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Arquivo pequeno que os selos do README leem.
+    situacao = {"atualizado": datetime.now(FUSO_BAHIA).strftime("%d/%m/%Y"), "vagas": len(vagas)}
+    (saida / "situacao.json").write_text(json.dumps(situacao, ensure_ascii=False), encoding="utf-8")
     print(f"   Pronto: {saida / 'index.html'}")
 
     # Se TODAS as empresas falharam, avisa o GitHub Actions com erro (aparece um X vermelho).
