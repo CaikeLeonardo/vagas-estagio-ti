@@ -80,40 +80,16 @@
       "apelido": "elastic"
     },
     {
-      "nome": "Grafana Labs",
-      "apelido": "grafanalabs"
-    },
-    {
-      "nome": "Canonical",
-      "apelido": "canonical"
-    },
-    {
       "nome": "Datadog",
       "apelido": "datadog"
-    },
-    {
-      "nome": "Okta",
-      "apelido": "okta"
     },
     {
       "nome": "MongoDB",
       "apelido": "mongodb"
     },
     {
-      "nome": "Dropbox",
-      "apelido": "dropbox"
-    },
-    {
       "nome": "Coinbase",
       "apelido": "coinbase"
-    },
-    {
-      "nome": "Reddit",
-      "apelido": "reddit"
-    },
-    {
-      "nome": "Discord",
-      "apelido": "discord"
     },
     {
       "nome": "Figma",
@@ -124,20 +100,8 @@
       "apelido": "samsara"
     },
     {
-      "nome": "Affirm",
-      "apelido": "affirm"
-    },
-    {
       "nome": "Toast",
       "apelido": "toast"
-    },
-    {
-      "nome": "Webflow",
-      "apelido": "webflow"
-    },
-    {
-      "nome": "Vercel",
-      "apelido": "vercel"
     },
     {
       "nome": "Postman",
@@ -148,18 +112,6 @@
       "apelido": "btgpactual"
     },
     {
-      "nome": "Ambev",
-      "apelido": "ambev"
-    },
-    {
-      "nome": "Kraken",
-      "apelido": "kraken"
-    },
-    {
-      "nome": "Instacart",
-      "apelido": "instacart"
-    },
-    {
       "nome": "Lyft",
       "apelido": "lyft"
     }
@@ -168,46 +120,6 @@
     {
       "nome": "CI&T",
       "apelido": "ciandt"
-    },
-    {
-      "nome": "Atlassian",
-      "apelido": "atlassian"
-    },
-    {
-      "nome": "Bitso",
-      "apelido": "bitso"
-    },
-    {
-      "nome": "Wizeline",
-      "apelido": "wizeline"
-    },
-    {
-      "nome": "Encora",
-      "apelido": "encora"
-    },
-    {
-      "nome": "Yelp",
-      "apelido": "yelp"
-    },
-    {
-      "nome": "Kovi",
-      "apelido": "kovi"
-    },
-    {
-      "nome": "OutSystems",
-      "apelido": "outsystems"
-    },
-    {
-      "nome": "BairesDev",
-      "apelido": "bairesdev"
-    },
-    {
-      "nome": "Betterfly",
-      "apelido": "betterfly"
-    },
-    {
-      "nome": "Nuvemshop",
-      "apelido": "nuvem"
     }
   ],
   "palavras_de_ti": [
