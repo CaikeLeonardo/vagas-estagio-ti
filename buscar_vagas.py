@@ -322,7 +322,7 @@ def grafico_svg(historico, dias=30):
     largura, altura, margem = 640, 160, 24
     maior = max(1, max(h["total"] for h in pontos))
     passo = (largura - 2 * margem) / len(pontos)
-    barra = max(4, passo * 0.6)
+    barra = min(36, max(4, passo * 0.6))  # barra fina, mesmo com poucos dias
     partes = []
     for i, h in enumerate(pontos):
         alto = (altura - 2 * margem) * h["total"] / maior
